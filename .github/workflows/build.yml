@@ -11,8 +11,12 @@ jobs:
           java-version: |
             8
             21
+      - name: Use PacketEvents 2.14.0
+        run: |
+          sed -i 's/packetevents-spigot:2.13.0/packetevents-spigot:2.14.0/' plugin/build.gradle
+          grep packetevents plugin/build.gradle
       - run: chmod +x gradlew && ./gradlew shadowJar -Porg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64
       - uses: actions/upload-artifact@v4
         with:
-          name: ZNPCsPlus-26.2
+          name: ZNPCsPlus-26.3
           path: plugin/build/libs/*.jar
